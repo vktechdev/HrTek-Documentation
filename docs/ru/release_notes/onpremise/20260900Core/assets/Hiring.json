@@ -1,0 +1,284 @@
+{
+  "name": "Прием на работу с системной нодой",
+  "group": "Прием на работу с системной нодой",
+  "nick": "Hiring",
+  "custom_type": "hiring",
+  "participants": [
+    {
+      "role": "Отдел кадров",
+      "group": "Отдел кадров"
+    },
+    {
+      "role": "Руководитель отдела кадров",
+      "group": "Руководитель отдела кадров"
+    }
+  ],
+  "nodes": [
+    {
+      "key": "start",
+      "state": {
+        "name": "Старт"
+      },
+      "node_type": "begin",
+      "actions": [
+        {
+          "type": "system",
+          "roles": [
+            "Отдел кадров"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "step_1",
+      "state": {
+        "name": "Загрузка трудового договора"
+      },
+      "node_type": "middle",
+      "actions": [
+        {
+          "type": "upload",
+          "roles": [
+            "Отдел кадров"
+          ],
+          "document_type": "Трудовой договор",
+          "attributes": [
+            {
+              "name": "Дата приема на работу",
+              "type": "date",
+              "required": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "step_2",
+      "state": {
+        "name": "Загрузка приказа о приеме на работу"
+      },
+      "node_type": "middle",
+      "actions": [
+        {
+          "type": "upload",
+          "roles": [
+            "Отдел кадров"
+          ],
+          "document_type": "Приказ о приеме на работу"
+        }
+      ]
+    },
+    {
+      "key": "step_3",
+      "state": {
+        "name": "Подписание трудового договора"
+      },
+      "node_type": "middle",
+      "actions": [
+        {
+          "type": "sign",
+          "roles": [
+            "Руководитель отдела кадров"
+          ],
+          "document_type": "Трудовой договор",
+          "signature_type": "pep"
+        }
+      ],
+      "deadline_settings": {
+        "reference": "attribute",
+        "unit": "day",
+        "term": 1,
+        "attribute": "Дата приема на работу"
+      }
+    },
+    {
+      "key": "step_4",
+      "state": {
+        "name": "Проверка подписи"
+      },
+      "node_type": "middle",
+      "actions": [
+        {
+          "type": "system_validate_sign",
+          "document_type": "Трудовой договор"
+        }
+      ]
+    },
+    {
+      "key": "step_5",
+      "state": {
+        "name": "Подписание приказа о приеме на работу"
+      },
+      "node_type": "middle",
+      "actions": [
+        {
+          "type": "sign",
+          "roles": [
+            "Руководитель отдела кадров"
+          ],
+          "document_type": "Приказ о приеме на работу",
+          "signature_type": "pep"
+        }
+      ],
+      "deadline_settings": {
+        "reference": "attribute",
+        "unit": "day",
+        "term": 1,
+        "attribute": "Дата приема на работу"
+      }
+    },
+    {
+      "key": "step_6",
+      "state": {
+        "name": "Проверка подписи"
+      },
+      "node_type": "middle",
+      "actions": [
+        {
+          "type": "system_validate_sign",
+          "document_type": "Приказ о приеме на работу"
+        }
+      ]
+    },
+    {
+      "key": "step_7",
+      "state": {
+        "name": "Ознакомление с ЛНА"
+      },
+      "node_type": "middle",
+      "actions": [
+        {
+          "type": "system_wait_policy_acceptance",
+          "is_employee": true
+        }
+      ]
+    },
+    {
+      "key": "step_8",
+      "state": {
+        "name": "Подписание трудового договора"
+      },
+      "node_type": "middle",
+      "actions": [
+        {
+          "type": "sign",
+          "is_employee": true,
+          "document_type": "Трудовой договор",
+          "signature_type": "pep"
+        }
+      ]
+    },
+    {
+      "key": "step_9",
+      "state": {
+        "name": "Проверка подписи"
+      },
+      "node_type": "middle",
+      "actions": [
+        {
+          "type": "system_validate_sign",
+          "document_type": "Трудовой договор"
+        }
+      ]
+    },
+    {
+      "key": "step_10",
+      "state": {
+        "name": "Подписание приказа о приеме на работу"
+      },
+      "node_type": "middle",
+      "actions": [
+        {
+          "type": "sign",
+          "is_employee": true,
+          "document_type": "Приказ о приеме на работу",
+          "signature_type": "pep"
+        }
+      ]
+    },
+    {
+      "key": "step_11",
+      "state": {
+        "name": "Проверка подписи"
+      },
+      "node_type": "middle",
+      "actions": [
+        {
+          "type": "system_validate_sign",
+          "document_type": "Приказ о приеме на работу"
+        }
+      ]
+    },
+    {
+      "key": "finish",
+      "state": {
+        "name": "Завершено"
+      },
+      "node_type": "end",
+      "actions": [
+        {
+          "type": "system"
+        }
+      ],
+      "notify_integration": true
+    }
+  ],
+  "transitions": [
+    {
+      "from": "start",
+      "to": "step_1"
+    },
+    {
+      "from": "step_1",
+      "to": "step_2"
+    },
+    {
+      "from": "step_2",
+      "to": "step_3"
+    },
+    {
+      "from": "step_3",
+      "to": "step_4"
+    },
+    {
+      "from": "step_4",
+      "to": "step_7"
+    },
+    {
+      "from": "step_2",
+      "to": "step_5"
+    },
+    {
+      "from": "step_5",
+      "to": "step_6"
+    },
+    {
+      "from": "step_6",
+      "to": "step_7"
+    },
+    {
+      "from": "step_7",
+      "to": "step_8"
+    },
+    {
+      "from": "step_8",
+      "to": "step_9"
+    },
+    {
+      "from": "step_9",
+      "to": "finish"
+    },
+    {
+      "from": "step_7",
+      "to": "step_10"
+    },
+    {
+      "from": "step_10",
+      "to": "step_11"
+    },
+    {
+      "from": "step_11",
+      "to": "finish"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+    "name": "Загрузка сотрудников в атрибут с типом employee",
+    "group": "Загрузка сотрудников в атрибут с типом employee",
+    "participants": [
+        {
+            "role": "Отдел кадров",
+            "group": "Отдел кадров"
+        },
+        {
+            "role": "Руководитель отдела кадров",
+            "group": "Руководитель отдела кадров"
+        }
+    ],
+    "nodes": [
+        {
+            "key": "start",
+            "state": {
+                "name": "Старт"
+            },
+            "node_type": "begin",
+            "actions": [
+                {
+                    "roles": [
+                        "Отдел кадров"
+                    ],
+                    "type": "system"
+                }
+            ]
+        },
+        {
+            "state": {
+                "name": "Загрузка документа"
+            },
+            "node_type": "middle",
+            "actions": [
+                {
+                    "roles": [
+                        "Отдел кадров"
+                    ],
+                    "attributes": [
+                        {
+                            "type": "employee",
+                            "name": "Сотрудник",
+                            "required": true,
+                            "options": {
+                                "load_from_file": true
+                            }
+                        }
+                    ],
+                    "type": "upload",
+                    "document_type": "Документ"
+                }
+            ]
+        },
+        {
+            "state": {
+                "name": "Подписание документа"
+            },
+            "node_type": "middle",
+            "actions": [
+                {
+                    "roles": [
+                        "Руководитель отдела кадров"
+                    ],
+                    "type": "sign",
+                    "document_type": "Документ"
+                }
+            ]
+        },
+        {
+            "state": {
+                "name": "Проверка подписи"
+            },
+            "node_type": "middle",
+            "actions": [
+                {
+                    "type": "system_validate_sign",
+                    "document_type": "Документ"
+                }
+            ]
+        },
+        {
+            "state": {
+                "name": "Завершено"
+            },
+            "node_type": "end",
+            "actions": [
+                {
+                    "type": "system"
+                }
+            ]
+        }
+    ]
+}

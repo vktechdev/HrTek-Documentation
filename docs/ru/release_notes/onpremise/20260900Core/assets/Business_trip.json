@@ -1,0 +1,319 @@
+{
+    "name": "Создание командировки (test Smartway)",
+    "group": "Создание командировки (test Smartway)",
+    "participants": [
+        {
+            "role": "Специалист ОЦО",
+            "group": "Специалист ОЦО"
+        },
+        {
+            "role": "Системный пользователь",
+            "group": "Системный пользователь"
+        }
+    ],
+    "validators": [],
+    "nodes": [
+        {
+            "key": "start",
+            "node_type": "begin",
+            "state": {
+                "name": "Старт"
+            },
+            "actions": [
+                {
+                    "type": "system",
+                    "roles": [],
+                    "is_employee": true
+                }
+            ],
+            "position": {
+                "x": 0,
+                "y": 78
+            }
+        },
+        {
+            "key": "step_1",
+            "node_type": "middle",
+            "state": {
+                "name": "Подача заявки на командировку"
+            },
+            "actions": [
+                {
+                    "type": "accept",
+                    "is_employee": true,
+                    "roles": [],
+                    "attributes": [
+                        {
+                            "type": "text",
+                            "name": "Страна проведения командировки",
+                            "required": true
+                        },
+                        {
+                            "type": "text_catalog",
+                            "name": "Город проведения командировки",
+                            "options": {
+                                "catalog_name": "SMARTWAY"
+                            },
+                            "required": true
+                        },
+                        {
+                            "type": "text",
+                            "name": "Наименование организации",
+                            "required": true
+                        },
+                        {
+                            "type": "text",
+                            "name": "Основание командировки",
+                            "required": true
+                        },
+                        {
+                            "type": "date",
+                            "name": "Дата начала командировки",
+                            "required": true
+                        },
+                        {
+                            "type": "date",
+                            "name": "Дата окончания командировки",
+                            "required": true
+                        }
+                    ]
+                }
+            ],
+            "employee_cancelable": true,
+            "position": {
+                "x": 3627.999999999998,
+                "y": 746
+            }
+        },
+        {
+            "key": "step_2",
+            "node_type": "middle",
+            "state": {
+                "name": "Согласование командировки"
+            },
+            "actions": [
+                {
+                    "type": "accept",
+                    "is_employee": true,
+                    "roles": [
+                        "Специалист ОЦО"
+                    ],
+                    "name": "Согласовать",
+                    "attributes": []
+                }
+            ],
+            "position": {
+                "x": 4343.200000000001,
+                "y": 1110
+            }
+        },
+        {
+            "key": "step_3",
+            "state": {
+                "name": "Создание заявки на командировку в Smartway"
+            },
+            "node_type": "middle",
+            "actions": [
+                {
+                    "attributes": [
+                        {
+                            "name": "ID SW заявки",
+                            "type": "text",
+                            "required": true
+                        },
+                        {
+                            "type": "url",
+                            "name": "Оформление бронирования в Smartway",
+                            "description": "Для продолжения оформления командировки перейдите в сервис Smartway для бронирования"
+                        }
+                    ],
+                    "type": "system_create_request_sw",
+                    "is_employee": true
+                }
+            ]
+        },
+        {
+            "key": "step_4",
+            "state": {
+                "name": "Бронирование командировки в Smartway"
+            },
+            "node_type": "middle",
+            "actions": [
+                {
+                    "type": "system_trip_info_sw",
+                    "is_employee": true
+                }
+            ]
+        },
+        {
+            "key": "kedosw",
+            "node_type": "middle",
+            "state": {
+                "name": "Взаимодействие со Smartway"
+            },
+            "actions": [
+                {
+                    "type": "accept",
+                    "roles": [
+                        "Системный пользователь"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "step_5",
+            "state": {
+                "name": "Получение ваучеров"
+            },
+            "node_type": "middle",
+            "actions": [
+                {
+                    "attributes": [
+                        {
+                            "name": "Авиабилет",
+                            "type": "multiple_file",
+                            "uid": "6ee2e33a-63ae-4edb-a20f-62e0c9b973ea"
+                        },
+                        {
+                            "name": "Допуслуга к авиабилету",
+                            "type": "multiple_file",
+                            "uid": "824fe4cb-7752-4735-8ca9-f4840a4f32ca"
+                        },
+                        {
+                            "name": "ЖД билет",
+                            "type": "multiple_file",
+                            "uid": "52fe4d76-b3c4-458c-ac20-c4329811a0e1"
+                        },
+                        {
+                            "name": "Трансфер",
+                            "type": "multiple_file",
+                            "uid": "737af954-f9ad-4d71-9508-54345cf405ed"
+                        },
+                        {
+                            "name": "Аэроэкспресс",
+                            "type": "multiple_file",
+                            "uid": "1f6c90ac-1ccb-4c0b-80db-026e0dc67108"
+                        },
+                        {
+                            "name": "Автобус",
+                            "type": "multiple_file",
+                            "uid": "6fa1b5c6-75c6-4f0b-9428-e3403a37f600"
+                        },
+                        {
+                            "name": "Справка о перелете",
+                            "type": "multiple_file",
+                            "uid": "2f060a6b-2007-4043-89eb-82d0b7514dcd"
+                        },
+                        {
+                            "name": "Такси",
+                            "type": "multiple_file",
+                            "uid": "13ad0f8d-ed2c-4826-8c6a-4962d6d41026"
+                        },
+                        {
+                            "name": "Отель",
+                            "type": "multiple_file",
+                            "uid": "1b18c564-35d5-4302-9827-82fad8424429"
+                        },
+                        {
+                            "name": "Прочие услуги",
+                            "type": "multiple_file",
+                            "uid": "33462b68-673b-4646-b8f1-ddd01398f8a4"
+                        },
+                        {
+                            "name": "Вип-зал",
+                            "type": "multiple_file",
+                            "uid": "ef515b56-2595-4100-9692-368c362c745f"
+                        },
+                        {
+                            "name": "Мероприятие",
+                            "type": "multiple_file",
+                            "uid": "be2b3c78-2e93-4b5b-818e-b2c0b4526ec8"
+                        },
+                        {
+                            "name": "Дополнительно",
+                            "type": "multiple_file",
+                            "uid": "2d492277-7360-4b7b-8822-be69bee5606d"
+                        }
+                    ],
+                    "type": "system_item_voucher_sw",
+                    "is_employee": true
+                }
+            ]
+        },
+        {
+            "key": "step_6",
+            "state": {
+                "name": "Проверка ваучеров"
+            },
+            "node_type": "middle",
+            "position": {
+                "x": -4670.625913529028,
+                "y": 3558.6713052975397
+            },
+            "actions": [
+                {
+                    "attributes": [],
+                    "is_employee": true,
+                    "roles": [],
+                    "type": "accept"
+                }
+            ]
+        },
+        {
+            "key": "finish",
+            "node_type": "end",
+            "state": {
+                "name": "Финиш"
+            },
+            "actions": [
+                {
+                    "type": "system"
+                }
+            ],
+            "position": {
+                "x": -6295.199999999999,
+                "y": 3934
+            }
+        }
+    ],
+    "transitions": [
+        {
+            "from": "start",
+            "to": "step_1"
+        },
+        {
+            "from": "step_1",
+            "to": "step_2"
+        },
+        {
+            "from": "step_2",
+            "to": "step_3",
+            "action_type": "accept"
+        },
+        {
+            "from": "step_3",
+            "to": "step_4",
+            "action_type": "system_create_request_sw"
+        },
+        {
+            "from": "step_4",
+            "to": "kedosw",
+            "action_type": "system_trip_info_sw"
+        },
+        {
+            "from": "kedosw",
+            "to": "step_5",
+            "action_type": "accept"
+        },
+        {
+            "from": "step_5",
+            "to": "step_6",
+            "action_type": "system_item_voucher_sw"
+        },
+        {
+            "from": "step_6",
+            "to": "finish",
+            "action_type": "accept"
+        }
+    ]
+}

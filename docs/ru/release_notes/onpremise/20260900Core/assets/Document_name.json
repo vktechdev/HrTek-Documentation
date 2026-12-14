@@ -1,0 +1,95 @@
+{
+  "name": "Заявление в произвольной форме",
+  "group": "Заявление в произвольной форме",
+  "participants": [
+    {
+      "role": "Отдел кадров",
+      "group": "Отдел кадров"
+    }
+  ],
+  "nodes": [
+    {
+      "state": {
+        "name": "Старт"
+      },
+      "node_type": "begin",
+      "actions": [
+        {
+          "roles": [],
+          "type": "system",
+          "is_employee": true
+        }
+      ]
+    },
+    {
+      "state": {
+        "name": "Загрузка заявления в произвольной форме"
+      },
+      "node_type": "middle",
+      "actions": [
+        {
+          "roles": [],
+          "attributes": [],
+          "type": "upload",
+          "is_employee": true,
+          "document_type": "Заявление в произвольной форме",
+          "allow_document_name": true
+        }
+      ],
+      "employee_cancelable": true
+    },
+    {
+      "state": {
+        "name": "Подписание заявления в произвольной форме"
+      },
+      "node_type": "middle",
+      "actions": [
+        {
+          "roles": [],
+          "type": "sign",
+          "is_employee": true,
+          "document_type": "Заявление в произвольной форме"
+        }
+      ],
+      "employee_cancelable": true
+    },
+    {
+      "state": {
+        "name": "Проверка подписи"
+      },
+      "node_type": "middle",
+      "actions": [
+        {
+          "type": "system_validate_sign",
+          "document_type": "Заявление в произвольной форме"
+        }
+      ]
+    },
+    {
+      "node_type": "middle",
+      "state": {
+        "name": "Проверка документов"
+      },
+      "actions": [
+        {
+          "roles": [
+            "Отдел кадров"
+          ],
+          "type": "accept"
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "state": {
+        "name": "Завершено"
+      },
+      "node_type": "end",
+      "actions": [
+        {
+          "type": "system"
+        }
+      ]
+    }
+  ]
+}
